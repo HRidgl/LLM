@@ -19,10 +19,30 @@ def BPE(message):
     for i in range (len(message)):
         letter = message[i]
         updated_message.append(tokens[letter])
-    print(updated_message)
+    message = updated_message
+    for i in range(BPE_MAX_ITERATIONS):
+        token_pairs = []
+        token_pair_frequencies = []
+        for i in range (len(message) - 1):
+            token1 = message[i]
+            token2 = message[i+1]
+            if (token1,token2) in token_pairs:
+
+                token_pair_frequencies[token_pairs.index((token1,token2))] += 1
+            else:
+                token_pairs.append((token1,token2))
+                token_pair_frequencies.append(1)
+
+            print(token_pair_frequencies)
+
+
+            # letter = message[i]
+            # updated_message.append(tokens[letter])
+        print(updated_message)
+        
    
 
-BPE("hello my name is holly nice to meet you i am on holiday")
+BPE("small smaller smallest")
 
 
 get_corpus()
